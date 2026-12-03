@@ -1,0 +1,93 @@
+table dim_warehouses
+	lineageTag: b6fcabcd-3f18-4b02-8f52-23293cd37005
+
+	column warehouse_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 8e069bc0-1ff6-4c56-9cf4-98af5c8386ef
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_name
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 2c13adc8-8449-4136-8490-8557387ff8c2
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: cfefac0a-4c9b-4f51-84af-e497b1e47676
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 0db59f8b-e09a-4b63-9a52-f753c5f358a2
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column pincode
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 364e8514-5b05-46f0-8e23-1ad87f05d6c0
+		summarizeBy: none
+		sourceColumn: pincode
+
+		annotation SummarizationSetBy = Automatic
+
+	column capacity_units
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 212c3b06-b495-411e-b827-dcd4168f49a3
+		summarizeBy: sum
+		sourceColumn: capacity_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column manager_name
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 46f293d5-0f26-4238-93d2-4a94d98c2b6e
+		summarizeBy: none
+		sourceColumn: manager_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column operational_since
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 0b88254f-d6ca-4d17-93e4-72d46875ea7c
+		summarizeBy: none
+		sourceColumn: operational_since
+
+		variation Variation
+			isDefault
+			relationship: 1775cefb-4a5a-49fb-9759-1bbc3b0bcafe
+			defaultHierarchy: LocalDateTable_b9b56a6f-de8f-4fc3-a1db-4c375d635f7a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_warehouses = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "logistics_project"),
+				    gold_dim_warehouses = Source{[Schema="gold",Item="dim_warehouses"]}[Data]
+				in
+				    gold_dim_warehouses
+

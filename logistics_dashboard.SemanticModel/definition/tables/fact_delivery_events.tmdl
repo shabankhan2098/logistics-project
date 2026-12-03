@@ -1,0 +1,89 @@
+table fact_delivery_events
+	lineageTag: ab620995-d2e2-4382-bfc4-0e586a55c0eb
+
+	column event_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 6adda604-2cc7-4371-9999-08aa1e7e3fc1
+		summarizeBy: none
+		sourceColumn: event_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 715db678-2a01-4b6b-8277-1b6301a273fe
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_type
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: aeaadd1d-06c0-4048-8d08-4ac3c32ee1ce
+		summarizeBy: none
+		sourceColumn: event_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_timestamp
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 9d562da6-3157-4d25-bf0b-36f1d00472e7
+		summarizeBy: none
+		sourceColumn: event_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 4b05129c-08d4-44b7-8438-7338ead07b7e
+			defaultHierarchy: LocalDateTable_7236ad11-c5a3-48f2-9d77-9fc4552149f9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_city
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 4539571d-8b88-46bd-b261-fa022bddb39d
+		summarizeBy: none
+		sourceColumn: location_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column remarks
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: f8b66d62-552f-412d-b89a-601203570b77
+		summarizeBy: none
+		sourceColumn: remarks
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_date
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 36e2d938-e1d6-46a3-a6e7-f71d5fa24a58
+		summarizeBy: none
+		sourceColumn: event_date
+
+		variation Variation
+			isDefault
+			relationship: aff61cea-e2fa-47ad-84be-4cfead024048
+			defaultHierarchy: LocalDateTable_e61d7032-91cf-405b-b794-eb57f0ab3df6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fact_delivery_events = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "logistics_project"),
+				    gold_fact_delivery_events = Source{[Schema="gold",Item="fact_delivery_events"]}[Data]
+				in
+				    gold_fact_delivery_events
+

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "17844671b6bd2c4fbb5a",
+  "position": {
+    "x": 596.01659751037346,
+    "y": 19.419087136929463,
+    "z": 2000,
+    "height": 116.51452282157678,
+    "width": 255.43568464730293,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Delay When Late (days)"
+                }
+              },
+              "queryRef": "_Measures.Avg Delay When Late (days)",
+              "nativeQueryRef": "Avg Delay When Late (days)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

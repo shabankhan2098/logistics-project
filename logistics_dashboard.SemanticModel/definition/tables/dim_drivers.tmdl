@@ -1,0 +1,86 @@
+table dim_drivers
+	lineageTag: 290feb8e-e3e8-443c-867f-5f644adc972f
+
+	column driver_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b3809279-2c6d-43bc-ac23-2e320104c67c
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_name
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: bbd3f35d-b61b-4a75-b168-54b15e7a9b62
+		summarizeBy: none
+		sourceColumn: driver_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 3dfa9a01-65fb-4931-b93b-0e0bb104faaa
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 3e434018-7733-4440-808d-33412c2d4d8c
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column experience_years
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: a7c2c889-366d-4249-9175-85743cd6213a
+		summarizeBy: sum
+		sourceColumn: experience_years
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_rating
+		dataType: double
+		sourceProviderType: double
+		lineageTag: a40f017f-fe2d-4b8f-a307-0ca7f0bea173
+		summarizeBy: sum
+		sourceColumn: driver_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column join_date
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 5faa83cc-c8b6-4b42-a65f-55ddc8f7e6e3
+		summarizeBy: none
+		sourceColumn: join_date
+
+		variation Variation
+			isDefault
+			relationship: cd365662-a728-47ef-9815-174c3eef55fd
+			defaultHierarchy: LocalDateTable_3b606cb5-8a82-4db3-96bd-20fab13653ae.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_drivers = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "logistics_project"),
+				    gold_dim_drivers = Source{[Schema="gold",Item="dim_drivers"]}[Data]
+				in
+				    gold_dim_drivers
+

@@ -1,0 +1,92 @@
+table dim_customers
+	lineageTag: b1b680f5-14a2-4dd4-bb60-4376802d833e
+
+	column customer_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 5479d872-3cf4-4fbf-a38a-ec132dda753a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 31d7fabb-0a2c-442e-b52a-f7d943fbf7a7
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: cfb893fe-0c61-4f77-8a8b-9c9d91061de4
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 10f7a608-25ad-49cb-81c6-838a4c95f966
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 919660d5-3663-4e2a-a8d9-0a13ba16564b
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: d0c47db1-cfa6-430a-85cf-6de21f53f3d1
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column pincode
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 2285828b-d4be-4af4-8b94-1d8f89c3406b
+		summarizeBy: none
+		sourceColumn: pincode
+
+		annotation SummarizationSetBy = Automatic
+
+	column signup_date
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: d470bb3d-8e0a-4ad5-a4ff-bdb8f8b2988b
+		summarizeBy: none
+		sourceColumn: signup_date
+
+		variation Variation
+			isDefault
+			relationship: 3b95bfcb-677c-4dab-9e80-9d93a149320e
+			defaultHierarchy: LocalDateTable_43d96ae5-1ffe-4746-b542-7e9b4e80c41c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "logistics_project"),
+				    gold_dim_customers = Source{[Schema="gold",Item="dim_customers"]}[Data]
+				in
+				    gold_dim_customers
+

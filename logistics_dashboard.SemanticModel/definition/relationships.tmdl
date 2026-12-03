@@ -1,0 +1,63 @@
+relationship 0f9937e3-6f24-015b-d18a-3ded46ec6831
+	fromColumn: fact_shipments.driver_id
+	toColumn: dim_drivers.driver_id
+
+relationship c1efafd2-f9b2-8f0c-23ee-95f6d4d1b1aa
+	fromColumn: fact_shipments.shipment_date
+	toColumn: dim_date.full_date
+
+relationship e3cd8ca5-cc95-de1b-b27d-159ec0156b5e
+	fromColumn: fact_shipments.route_id
+	toColumn: dim_routes.route_id
+
+relationship ccd42556-af2d-88d3-4d21-45ff2e0c6f09
+	fromColumn: fact_shipments.vehicle_id
+	toColumn: dim_vehicles.vehicle_id
+
+relationship 88466888-acc0-5b6b-1894-9bf97a7f7032
+	fromColumn: fact_shipments.warehouse_id
+	toColumn: dim_warehouses.warehouse_id
+
+relationship 9e5f4f3a-1141-bfd0-6c63-6268ab31e06d
+	fromColumn: fact_delivery_events.shipment_id
+	toColumn: fact_shipments.shipment_id
+
+relationship ccacc405-ca59-09d9-b637-165c0707c805
+	fromColumn: fact_shipments.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship 3b95bfcb-677c-4dab-9e80-9d93a149320e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customers.signup_date
+	toColumn: LocalDateTable_43d96ae5-1ffe-4746-b542-7e9b4e80c41c.Date
+
+relationship cd365662-a728-47ef-9815-174c3eef55fd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_drivers.join_date
+	toColumn: LocalDateTable_3b606cb5-8a82-4db3-96bd-20fab13653ae.Date
+
+relationship 1775cefb-4a5a-49fb-9759-1bbc3b0bcafe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_warehouses.operational_since
+	toColumn: LocalDateTable_b9b56a6f-de8f-4fc3-a1db-4c375d635f7a.Date
+
+relationship 4b05129c-08d4-44b7-8438-7338ead07b7e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_delivery_events.event_timestamp
+	toColumn: LocalDateTable_7236ad11-c5a3-48f2-9d77-9fc4552149f9.Date
+
+relationship aff61cea-e2fa-47ad-84be-4cfead024048
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_delivery_events.event_date
+	toColumn: LocalDateTable_e61d7032-91cf-405b-b794-eb57f0ab3df6.Date
+
+relationship faa8308c-d64b-4651-a0a2-c1234951a649
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_shipments.expected_delivery_date
+	toColumn: LocalDateTable_c636b71e-6fb8-4f41-a4f1-8aaa5ac606f5.Date
+
+relationship 7f38559a-778f-4694-a0a2-aaef409be84d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_shipments.actual_delivery_date
+	toColumn: LocalDateTable_015d47dc-7415-4562-ba28-4d82f46150cf.Date
+

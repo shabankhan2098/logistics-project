@@ -1,0 +1,263 @@
+table fact_shipments
+	lineageTag: 4141f704-7db1-482d-93bf-61f85e410cce
+
+	column shipment_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 14c90ef2-97f8-4544-988a-998962ea035b
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 26de6e15-140d-4063-ab81-718c2e8b91e5
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 2fc160f0-5a38-4c16-b8c2-9dbf30ea207c
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b8559fe5-af70-447f-8815-abacde334be3
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c876a3ab-c204-4f7e-a0b1-2cb95186a935
+		summarizeBy: none
+		sourceColumn: vehicle_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 45a3eed7-7f99-475c-82b6-651ea847b8af
+		summarizeBy: none
+		sourceColumn: route_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_date
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 7c447720-1ebb-4a6b-9a45-60531ac43838
+		summarizeBy: none
+		sourceColumn: shipment_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column expected_delivery_date
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 676056e1-9d4d-4218-a4ba-8bc1acf2fef3
+		summarizeBy: none
+		sourceColumn: expected_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: faa8308c-d64b-4651-a0a2-c1234951a649
+			defaultHierarchy: LocalDateTable_c636b71e-6fb8-4f41-a4f1-8aaa5ac606f5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column actual_delivery_date
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: e313471d-d536-42f7-8a46-58ba522476b0
+		summarizeBy: none
+		sourceColumn: actual_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 7f38559a-778f-4694-a0a2-aaef409be84d
+			defaultHierarchy: LocalDateTable_015d47dc-7415-4562-ba28-4d82f46150cf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column package_type
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 64a2084f-fb84-4559-99b2-6e77f68a4403
+		summarizeBy: none
+		sourceColumn: package_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c357157c-8d35-4861-8f9e-789971342a44
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_status
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 568ed5d3-dde5-41eb-99be-7b2261520ce7
+		summarizeBy: none
+		sourceColumn: shipment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_kg
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 168de891-638b-405a-bd8f-87121281ecfa
+		summarizeBy: sum
+		sourceColumn: weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column distance_km
+		dataType: double
+		sourceProviderType: double
+		lineageTag: ffd85143-8d1c-4c47-9f14-ae11e78bfc04
+		summarizeBy: sum
+		sourceColumn: distance_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shipping_cost_inr
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 936c79c9-072f-4c35-9fcd-8de475a6d71c
+		summarizeBy: sum
+		sourceColumn: shipping_cost_inr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_per_km
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 5202dcaa-fb74-4346-ab50-d9d38b11193b
+		summarizeBy: none
+		sourceColumn: cost_per_km
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_per_kg
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 61e3d945-977b-4ce4-bc13-3b36ec555ac4
+		summarizeBy: none
+		sourceColumn: cost_per_kg
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delivery_rating
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7e37de90-af42-4fc4-83c2-e77564683efa
+		summarizeBy: none
+		sourceColumn: delivery_rating
+
+		annotation SummarizationSetBy = User
+
+	column planned_days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 5e87d4a3-eb84-4b98-a05d-64e3761dc892
+		summarizeBy: none
+		sourceColumn: planned_days
+
+		annotation SummarizationSetBy = User
+
+	column actual_days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 54d30b2d-58bf-49e6-9f86-6b193440eb43
+		summarizeBy: none
+		sourceColumn: actual_days
+
+		annotation SummarizationSetBy = User
+
+	column delay_days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 4aa33289-0bf5-4a01-8df4-01d4bbdf68e3
+		summarizeBy: none
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = User
+
+	column delivery_result
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 52a01c5b-7630-4bba-9516-44aff322fef4
+		summarizeBy: none
+		sourceColumn: delivery_result
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_on_time
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: cb1f1a72-9959-4dfc-aed8-f49b2b414765
+		summarizeBy: none
+		sourceColumn: is_on_time
+
+		annotation SummarizationSetBy = User
+
+	column is_late
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 50afd5d4-acc4-4a75-ab6e-1e1dafaf66a8
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = User
+
+	partition fact_shipments = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "logistics_project"),
+				    gold_fact_shipments = Source{[Schema="gold",Item="fact_shipments"]}[Data]
+				in
+				    gold_fact_shipments
+

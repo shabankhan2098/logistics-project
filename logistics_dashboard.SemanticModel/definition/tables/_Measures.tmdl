@@ -1,0 +1,217 @@
+table _Measures
+	lineageTag: 83872e90-e02a-49b2-a9ba-2dd13f24fee0
+
+	measure 'Total Shipments' = COUNTROWS ( 'fact_shipments' )
+		formatString: 0
+		displayFolder: Overview
+		lineageTag: 3f231044-9c74-46f8-a94e-9a28deae4a0b
+
+	measure 'Total Shipping Cost' = ```
+			SUM ( 'fact_shipments'[shipping_cost_inr] )         // ₹#,0
+			
+			```
+		formatString: "₹"\ #,0;#,0\ -"₹";"₹"\ #,0
+		displayFolder: Overview
+		lineageTag: 331eec1d-84c5-402c-b1c0-bcc41b784919
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	measure 'Avg Cost per Shipment' = ```
+			DIVIDE ( [Total Shipping Cost], [Total Shipments] )    // ₹#,0
+			
+			```
+		formatString: "₹"\ #,0;#,0\ -"₹";"₹"\ #,0
+		displayFolder: overview
+		lineageTag: 57a1f182-a255-4873-b572-b2e485449baf
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	measure 'Cost per km' =
+			
+			DIVIDE ( [Total Shipping Cost], SUM ( 'fact_shipments'[distance_km] ) )   // ₹0.0
+		formatString: "₹"\ #,0.0;#,0.0\ -"₹";"₹"\ #,0.0
+		displayFolder: Overview
+		lineageTag: ddfba878-836b-43a6-8a2c-d1839de67beb
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	measure 'Shipments LY' = ```
+			
+			CALCULATE ( [Total Shipments], SAMEPERIODLASTYEAR ( 'dim_date'[full_date] ) )
+			
+			
+			```
+		formatString: 0
+		displayFolder: Overview
+		lineageTag: 7b3d3341-a238-44b0-9765-03650a7151ec
+
+	measure 'Shipments YoY %' = ```
+			
+			DIVIDE ( [Total Shipments] - [Shipments LY], [Shipments LY] )                  // 0.0%
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Overview
+		lineageTag: 7b933d44-39d0-44b3-8fc2-7e279425fbbf
+
+	measure 'Judged Shipments' = ```
+			
+			SUM ( 'fact_shipments'[is_on_time] ) + SUM ( 'fact_shipments'[is_late] )
+			
+			```
+		formatString: 0
+		displayFolder: Delivery
+		lineageTag: 4a0509b9-0c5b-488a-872e-87d89f95cb7e
+
+	measure 'On-Time %' = ```
+			DIVIDE ( SUM ( 'fact_shipments'[is_on_time] ), [Judged Shipments] )   // 0.0%
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Delivery
+		lineageTag: bde8abc7-a990-4d96-8038-719c71a4ee94
+
+	measure 'Late %' = ```
+			DIVIDE ( SUM ( 'fact_shipments'[is_late] ), [Judged Shipments] )         // 0.0%
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Delivery
+		lineageTag: b644b3ca-930b-45d5-aadc-bd6b796fba42
+
+	measure 'Avg Delay (days)' = ```
+			AVERAGE ( 'fact_shipments'[delay_days] )               // 0.00
+			
+			```
+		formatString: 0
+		displayFolder: Delivery
+		lineageTag: 7c7a191d-0b3b-49dd-ab2f-e41cf1b8bd41
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Avg Delay When Late (days)' = ```
+			
+			CALCULATE ( AVERAGE ( 'fact_shipments'[delay_days] ), 'fact_shipments'[is_late] = 1 )
+			
+			```
+		displayFolder: Delivery
+		lineageTag: f02a92d8-3e98-4b7e-a53f-95f71e91db44
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Delivery Rating' = ```
+			AVERAGE ( 'fact_shipments'[delivery_rating] )       // 0.00
+			
+			```
+		formatString: 0.00
+		displayFolder: Delivery
+		lineageTag: 3503337c-1fe3-4551-9259-7bf2ae8a7b43
+
+	measure 'Cancelled + Returned %' = ```
+			
+			DIVIDE (
+			    CALCULATE ( [Total Shipments], 'fact_shipments'[shipment_status] IN { "Cancelled", "Returned" } ),
+			    [Total Shipments]
+			)                                                                              // 0.0%
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Delivery
+		lineageTag: 68391b7e-bb8b-4ffa-8893-2de53dfa1cb2
+
+	measure 'Active Customers' = ```
+			DISTINCTCOUNTNOBLANK ( 'fact_shipments'[customer_id] ) // #,0
+			
+			```
+		formatString: 0
+		displayFolder: Network
+		lineageTag: ab8a874b-aa05-4478-95d8-5ce82a27b4a9
+
+	measure '% of Total Shipments' = ```
+			
+			DIVIDE ( [Total Shipments], CALCULATE ( [Total Shipments], ALLSELECTED () ) )  // 0.0%
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Network
+		lineageTag: a4c2336e-8f79-4593-9b11-447151e30732
+
+	measure 'Total Vehicles' = ```
+			COUNTROWS ( 'dim_vehicles' )                             // #,0
+			
+			```
+		formatString: 0
+		displayFolder: Network
+		lineageTag: 0bdd8aa6-8328-42a4-ac51-5fcd17f0927c
+
+	measure 'Active Vehicles' = ```
+			
+			CALCULATE ( COUNTROWS ( 'dim_vehicles' ), 'dim_vehicles'[status] = "Active" )
+			
+			```
+		formatString: 0
+		displayFolder: Network
+		lineageTag: e2620c1a-fccc-4a0b-bb06-16555e1b133c
+
+	measure 'Fleet Availability %' = ```
+			DIVIDE ( [Active Vehicles], [Total Vehicles] )          // 0.0%
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Network
+		lineageTag: 7df46d23-79d3-40cb-87ff-851ee2cc34fd
+
+	measure 'Count Active Filters' =
+			
+			VAR shipment_status = IF(ISFILTERED(fact_shipments[shipment_status]), 1, 0)
+			VAR city = IF(ISFILTERED(dim_warehouses[city]), 1, 0)
+			VAR date_filter = IF(ISFILTERED(dim_date[full_date]), 1, 0)
+			
+			VAR filter_count = shipment_status + city + date_filter
+			RETURN "Filters: (" & filter_count & ")"
+		lineageTag: 451a915e-a58e-4560-afca-ba17c8d5e224
+
+	measure 'Count Active Filters Tooltip' =
+			
+			VAR shipment_status = IF(ISFILTERED(fact_shipments[shipment_status]), "Shipment Status", BLANK())
+			VAR city = IF(ISFILTERED(dim_warehouses[city]), "City", BLANK())
+			VAR date_filter = IF(ISFILTERED(dim_date[full_date]), "Date", BLANK())
+			
+			VAR filter_list = {shipment_status, city, date_filter}
+			VAR filter_table = FILTER(filter_list, [Value]<>BLANK())
+			VAR filter_label_show = CONCATENATEX(filter_table, [Value], ", ")
+			RETURN "Active Filter(s): " & IF(filter_label_show<>BLANK(), filter_label_show, "None")
+		lineageTag: 65e90f85-fadb-4286-9ce5-daa7e77a053d
+
+	measure 'Total Shipments Display' =
+			
+			FORMAT([Total Shipments], "#,##0")
+		displayFolder: Overview
+		lineageTag: 1f2c6b22-e9c7-4525-b024-2d50b5b7ea32
+
+	measure 'Total Shipping Cost (Cr)' =
+			
+			DIVIDE([Total Shipping Cost], 10000000)
+		displayFolder: Overview
+		lineageTag: fface99d-2fb5-411f-be65-34f63b4e6963
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: e99a0257-eb53-472e-8797-f0019156082c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = bcfb78834d384057b0df2f0192e00b27
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

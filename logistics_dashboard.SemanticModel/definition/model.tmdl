@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["dim_customers","dim_date","dim_drivers","dim_routes","dim_vehicles","dim_warehouses","fact_delivery_events","fact_shipments"]
+
+ref table dim_customers
+ref table dim_date
+ref table dim_drivers
+ref table dim_routes
+ref table dim_vehicles
+ref table dim_warehouses
+ref table fact_delivery_events
+ref table fact_shipments
+ref table DateTableTemplate_eb8456f0-9c0f-4289-baa4-3036684bf7c7
+ref table LocalDateTable_43d96ae5-1ffe-4746-b542-7e9b4e80c41c
+ref table LocalDateTable_3b606cb5-8a82-4db3-96bd-20fab13653ae
+ref table LocalDateTable_b9b56a6f-de8f-4fc3-a1db-4c375d635f7a
+ref table LocalDateTable_7236ad11-c5a3-48f2-9d77-9fc4552149f9
+ref table LocalDateTable_e61d7032-91cf-405b-b794-eb57f0ab3df6
+ref table LocalDateTable_c636b71e-6fb8-4f41-a4f1-8aaa5ac606f5
+ref table LocalDateTable_015d47dc-7415-4562-ba28-4d82f46150cf
+ref table _Measures
+
+ref cultureInfo en-US
+

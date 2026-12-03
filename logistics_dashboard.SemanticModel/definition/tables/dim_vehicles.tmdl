@@ -1,0 +1,88 @@
+table dim_vehicles
+	lineageTag: 82d47c05-7b7f-4fce-919f-bc208405ee40
+
+	column vehicle_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 5a48f1c0-0db8-4b47-967d-843b035774a0
+		summarizeBy: none
+		sourceColumn: vehicle_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_number
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 7886f3e6-8489-48f9-b475-e4ac8962db5a
+		summarizeBy: none
+		sourceColumn: vehicle_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_type
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c261445b-6349-429e-a58f-422f96fad060
+		summarizeBy: none
+		sourceColumn: vehicle_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column make
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 25d63287-ff60-45d7-964b-9fd7dc841bae
+		summarizeBy: none
+		sourceColumn: make
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 0a4cc2a3-9843-4542-8516-4ba6833c5c17
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column capacity_kg
+		dataType: double
+		sourceProviderType: double
+		lineageTag: db0043cd-f2be-464a-ade8-5b11e109a337
+		summarizeBy: none
+		sourceColumn: capacity_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column status
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 4b7c569c-b005-47f7-b06a-2604a46d3c86
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_age
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 522d08a1-7a2e-4c6f-b673-4874d2785c13
+		summarizeBy: none
+		sourceColumn: vehicle_age
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vehicles = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "logistics_project"),
+				    gold_dim_vehicles = Source{[Schema="gold",Item="dim_vehicles"]}[Data]
+				in
+				    gold_dim_vehicles
+

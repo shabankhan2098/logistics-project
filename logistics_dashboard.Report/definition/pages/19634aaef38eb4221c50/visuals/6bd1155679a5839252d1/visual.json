@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6bd1155679a5839252d1",
+  "position": {
+    "x": 16,
+    "y": 16,
+    "z": 10001,
+    "height": 96,
+    "width": 432,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "🚚 ",
+                    "textStyle": {
+                      "fontFamily": "system-ui, -apple-system, Segoe UI, sans-serif",
+                      "fontSize": "15pt",
+                      "color": "#e8ecf2"
+                    }
+                  },
+                  {
+                    "value": "Logistics Operations Dashboard",
+                    "textStyle": {
+                      "fontFamily": "system-ui, -apple-system, Segoe UI, sans-serif",
+                      "fontSize": "15pt",
+                      "color": "#ffffff"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "90,000 shipments · Jan 2023 – Dec 2025 · India",
+                    "textStyle": {
+                      "fontFamily": "system-ui, -apple-system, Segoe UI, sans-serif",
+                      "fontSize": "15pt",
+                      "color": "#ffffff"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,88 @@
+table dim_routes
+	lineageTag: 0b42b04b-4344-4654-b202-4b02f123827a
+
+	column route_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 5931fe88-8814-4c0d-a2db-8be45f7c829a
+		summarizeBy: none
+		sourceColumn: route_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_city
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c1c6afa9-f7ec-4d40-9215-92971eecf3b1
+		summarizeBy: none
+		sourceColumn: origin_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_state
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 78ba7354-669a-45f8-9e4b-efd2b41fed61
+		summarizeBy: none
+		sourceColumn: origin_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_city
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 9c049473-f757-4548-9bda-925008988afb
+		summarizeBy: none
+		sourceColumn: destination_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_state
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 5610f146-21c3-4066-b12a-8c53861e4527
+		summarizeBy: none
+		sourceColumn: destination_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance_km
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 251fd28a-5120-4d27-8781-b8c086689647
+		summarizeBy: none
+		sourceColumn: distance_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_duration_hr
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 0cea54de-a50c-4a7b-abe5-24e17af43aa0
+		summarizeBy: none
+		sourceColumn: avg_duration_hr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column route_name
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 326394a3-e1a5-48ae-8110-ca3a97c7dc39
+		summarizeBy: none
+		sourceColumn: route_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_routes = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "logistics_project"),
+				    gold_dim_routes = Source{[Schema="gold",Item="dim_routes"]}[Data]
+				in
+				    gold_dim_routes
+
