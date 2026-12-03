@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a53e18e4fc792852f323",
   "position": {
-    "x": 447.99999999999994,
+    "x": 608,
     "y": 16,
     "z": 0,
     "height": 96,
@@ -29,7 +29,7 @@
               "queryRef": "_Measures.Total Shipping Cost (Cr)",
               "nativeQueryRef": "Shipping Cost ",
               "displayName": "Shipping Cost ",
-              "format": "₹ #,##0.00 \"Cr\""
+              "format": "₹ #,##0.0 \"Cr\""
             }
           ]
         }

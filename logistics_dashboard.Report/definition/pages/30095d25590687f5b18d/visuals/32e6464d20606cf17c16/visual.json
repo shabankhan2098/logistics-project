@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "32e6464d20606cf17c16",
   "position": {
-    "x": 272,
+    "x": 368,
     "y": 16,
     "z": 3000,
-    "height": 128,
-    "width": 240,
+    "height": 96.000000000000014,
+    "width": 304,
     "tabOrder": 3000
   },
   "visual": {
@@ -32,6 +32,24 @@
           ]
         }
       }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Total Vehicles"
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

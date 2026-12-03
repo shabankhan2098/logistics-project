@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e1a81f712b4bc1f4b1ef",
   "position": {
-    "x": 23.900414937759336,
-    "y": 19.419087136929463,
+    "x": 48.000000000000007,
+    "y": 32,
     "z": 0,
-    "height": 116.51452282157678,
-    "width": 173.2780082987552,
+    "height": 96.000000000000014,
+    "width": 176,
     "tabOrder": 0
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.On-Time %",
-              "nativeQueryRef": "On-Time %"
+              "nativeQueryRef": "On-Time %",
+              "format": "0.0%;-0.0%;0.0%"
             }
           ]
         }

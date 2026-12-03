@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e191bc5f08d1369b27c3",
   "position": {
-    "x": 624,
+    "x": 784,
     "y": 16,
     "z": 2000,
     "height": 96,
@@ -28,11 +28,29 @@
               },
               "queryRef": "_Measures.Avg Cost per Shipment",
               "nativeQueryRef": "Avg Cost per Shipment",
-              "format": "0"
+              "format": "\"₹\" #,0;\"₹\" -#,0;\"₹\" #,0"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Avg Cost per Shipment"
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

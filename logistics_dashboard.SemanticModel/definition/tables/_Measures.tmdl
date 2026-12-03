@@ -79,31 +79,25 @@ table _Measures
 		displayFolder: Delivery
 		lineageTag: b644b3ca-930b-45d5-aadc-bd6b796fba42
 
-	measure 'Avg Delay (days)' = ```
-			AVERAGE ( 'fact_shipments'[delay_days] )               // 0.00
+	measure 'Avg Delay' = ```
+			ROUND( AVERAGE ( 'fact_shipments'[delay_days] ), 2) & " Days"              // 0.00
 			
 			```
-		formatString: 0
 		displayFolder: Delivery
 		lineageTag: 7c7a191d-0b3b-49dd-ab2f-e41cf1b8bd41
 
-		annotation PBI_FormatHint = {"isDecimal":true}
-
 	measure 'Avg Delay When Late (days)' = ```
-			
-			CALCULATE ( AVERAGE ( 'fact_shipments'[delay_days] ), 'fact_shipments'[is_late] = 1 )
+			ROUND(
+			CALCULATE ( AVERAGE ( 'fact_shipments'[delay_days] ), 'fact_shipments'[is_late] = 1 ),2) & " Days"
 			
 			```
 		displayFolder: Delivery
 		lineageTag: f02a92d8-3e98-4b7e-a53f-95f71e91db44
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Avg Delivery Rating' = ```
-			AVERAGE ( 'fact_shipments'[delivery_rating] )       // 0.00
+			ROUND( AVERAGE ( 'fact_shipments'[delivery_rating] ),2) & " /5 "  // 0.00
 			
 			```
-		formatString: 0.00
 		displayFolder: Delivery
 		lineageTag: 3503337c-1fe3-4551-9259-7bf2ae8a7b43
 

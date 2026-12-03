@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7b3aebed1fa15a634805",
   "position": {
-    "x": 386.88796680497927,
-    "y": 19.419087136929463,
+    "x": 368,
+    "y": 32,
     "z": 3000,
-    "height": 116.51452282157678,
-    "width": 209.12863070539422,
+    "height": 96.000000000000014,
+    "width": 208.00000000000003,
     "tabOrder": 3000
   },
   "visual": {
@@ -23,15 +23,81 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Delay (days)"
+                  "Property": "Avg Delay"
                 }
               },
               "queryRef": "_Measures.Avg Delay (days)",
-              "nativeQueryRef": "Avg Delay (days)"
+              "nativeQueryRef": "Avg Delay (days)",
+              "format": "0.00"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "textWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showBlankAs": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Avg Delay (days)"
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }
