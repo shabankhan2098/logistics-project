@@ -2,13 +2,16 @@
 
 ## 📌 About the Project
 
-This is an end-to-end data cleaning and transformation project based on the logistics industry.
+This is an end-to-end data cleaning and transformation project based on the logistics industry. I built this project using Python, Pandas and PostgreSQL while following the **Medallion Architecture**.
 
-The project uses raw logistics data that contains different types of data quality issues, such as duplicate records, missing values, incorrect formats, inconsistent names and invalid data.
+## Screenshots
 
-The main goal is to clean, organize and transform this raw data into a reliable format that can be used for further analysis and reporting.
+<details open>
+<summary>View all pages</summary>
 
-I built this project using Python, Pandas and PostgreSQL while following the **Medallion Architecture**.
+![Overview](images/overview.png)
+![Delivery](images/delivery.png)
+![Network](images/network.png)
 
 ## 🎯 Project Objectives
 
