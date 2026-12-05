@@ -13,6 +13,8 @@ This is an end-to-end data cleaning and transformation project based on the logi
 ![Delivery](images/delivery.png)
 ![Network](images/network.png)
 
+</details>
+
 ## 🎯 Project Objectives
 
 - Work with real-world-style messy logistics data.
